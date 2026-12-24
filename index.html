@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Ziro.to.life — حياة من الصفر</title>
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    body { margin: 0; overflow: hidden; background: #1a1612; font-family: system-ui, -apple-system, sans-serif; color: #fff; }
+    #hud { position: fixed; inset: 0; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: 12px; }
+    .top-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .pill { background: rgba(20, 18, 15, 0.82); border: 1px solid rgba(255, 215, 140, 0.25); backdrop-filter: blur(8px); padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+    .controls-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+    #joy { width: 118px; height: 118px; border-radius: 50%; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); position: relative; pointer-events: auto; touch-action: none; }
+    #knob { width: 46px; height: 46px; border-radius: 50%; background: rgba(245, 185, 66, 0.85); position: absolute; left: 36px; top: 36px; }
+    .actions { display: flex; flex-direction: column; gap: 8px; pointer-events: auto; }
+    button { border: none; border-radius: 14px; padding: 11px 14px; font-weight: 700; font-size: 13px; cursor: pointer; background: #f2b84b; color: #19140d; }
+    button.secondary { background: rgba(25, 22, 18, 0.88); color: #fff; border: 1px solid rgba(255,255,255,0.18); }
+    #phoneModal { position: fixed; right: 12px; bottom: 150px; width: min(320px, calc(100vw - 24px)); background: rgba(18, 18, 22, 0.95); border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; padding: 14px; display: none; pointer-events: auto; z-index: 10; }
+    .phone-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 13px; }
+    .phone-item:last-child { border-bottom: none; }
+    #toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.85); border: 1px solid rgba(242,184,75,0.5); padding: 8px 14px; border-radius: 12px; font-size: 13px; display: none; z-index: 20; }
+  </style>
+</head>
+<body>
+  <div id="toast"></div>
+  <div id="hud">
+    <div class="top-bar">
+      <div class="pill" id="moneyUi">الرصيد: 0 ج.م</div>
+      <div class="pill" id="dayUi">اليوم 1 • 08:00</div>
+      <div class="pill" id="homeUi">السكن: غرفة إيجار</div>
+      <div class="pill" id="carUi">العربية: مفيش</div>
+    </div>
+
+    <div class="controls-row">
+      <div id="joy"><div id="knob"></div></div>
+      <div class="actions">
+        <button id="workBtn">اشتغل في المقهى (+60 ج.م)</button>
+        <button class="secondary" id="phoneBtn">موبايل اللعبة</button>
+        <button class="secondary" id="saveBtn">حفظ التقدم</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="phoneModal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong>موبايل زاندر</strong>
+      <button class="secondary" id="closePhone" style="padding:4px 10px;">إغلاق</button>
+    </div>
+    <div class="phone-item">
+      <span>دفع إيجار الغرفة (40 ج.م)</span>
+      <button id="rentBtn" style="padding:6px 10px;">ادفع</button>
+    </div>
+    <div class="phone-item">
+      <span>شراء عفش أساسي (120 ج.م)</span>
+      <button id="furnBtn" style="padding:6px 10px;">اشترِ</button>
+    </div>
+    <div class="phone-item">
+      <span>ترقية لبيت صغير (350 ج.م)</span>
+      <button id="houseBtn" style="padding:6px 10px;">ترقية</button>
+    </div>
